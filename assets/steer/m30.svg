@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 236" role="img" aria-labelledby="t d">
+<title id="t">Beam steered to −30°</title>
+<desc id="d">Radiation pattern of an 8-element half-wavelength array steered to −30°; half-power beamwidth 14.8°.</desc>
+<style>
+.g path{fill:none;stroke:#8b949e;stroke-opacity:.28;stroke-width:1}
+.t text{font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#8b949e}
+.s{stroke:#2f81f7;stroke-opacity:.55;stroke-width:1;stroke-dasharray:3 3}
+.a{fill:#2f81f7;fill-opacity:.2;stroke:#2f81f7;stroke-width:1.8;stroke-linejoin:round}
+.ant circle{fill:#8b949e}
+.ue{fill:#f0883e}
+@keyframes ping{0%{r:5;opacity:.7}100%{r:17;opacity:0}}
+.ping{fill:none;stroke:#f0883e;stroke-width:1.5;animation:ping 1.6s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.ping{animation:none;opacity:0}}
+</style>
+<g class="g"><path d="M337 198A83 83 0 0 1 503 198"/><path d="M254 198A166 166 0 0 1 586 198"/><path d="M420 198L276.2 115"/><path d="M420 198L337 54.2"/><path d="M420 198L420 32"/><path d="M420 198L503 54.2"/><path d="M420 198L563.8 115"/></g>
+<path class="s" d="M420 198L337 54.2"/>
+<g class="t"><text x="263.2" y="111.5" text-anchor="middle">−60°</text><text x="420" y="21" text-anchor="middle">0°</text><text x="510.5" y="45.2" text-anchor="middle">+30°</text><text x="576.8" y="111.5" text-anchor="middle">+60°</text>
+<text x="24" y="224">steered to −30° · half-power beamwidth 14.8°</text>
+<text x="816" y="224" text-anchor="end">N = 8 · d = λ/2</text></g>
+<path class="a" d="M420 198L419.9 198L419.8 198L419.5 198L419.1 197.9L418.6 197.9L418 197.8L417.2 197.7L416.4 197.5L415.4 197.3L414.4 197L413.2 196.7L411.9 196.3L410.6 195.8L409.1 195.3L407.5 194.7L405.9 194L404.2 193.2L402.5 192.3L400.7 191.4L399 190.3L397.2 189.2L395.5 188.1L393.8 186.9L392.3 185.7L390.8 184.4L389.6 183.2L388.6 182L387.8 180.9L387.3 179.9L387.2 179L387.4 178.4L388.1 178.1L389.2 178L390.8 178.3L393 179.1L395.7 180.3L399 182.1L402.8 184.6L407.2 187.6L412.2 191.4L417.6 195.9L416.4 194.8L410.1 188.8L403.4 182L396.4 174.4L389.3 166.2L382.1 157.4L375 148.1L368.1 138.3L361.5 128.3L355.4 118.2L349.8 108.1L344.9 98.3L340.8 89L337.6 80.3L335.4 72.5L334.2 65.9L334.1 60.5L335 56.5L337 54.2L340 53.7L343.9 54.9L348.7 58.1L354.2 63.1L360.2 69.9L366.7 78.3L373.5 88.3L380.3 99.7L387 112.1L393.6 125.3L399.7 139L405.3 152.9L410.4 166.6L414.8 179.7L418.4 192L418.7 192.8L416.5 183.1L415.1 174.9L414.3 168.5L414 163.9L414.2 161.2L414.7 160.3L415.5 161.2L416.4 163.7L417.3 167.6L418.2 172.6L419 178.4L419.5 184.8L419.9 191.4L420 198L420.1 191.8L420.4 186.2L420.9 181.4L421.4 177.6L422 174.9L422.6 173.5L423 173.2L423.4 174L423.5 175.9L423.4 178.8L423 182.4L422.4 186.6L421.6 191.1L420.6 195.8L420.6 195.6L421.9 191.3L423.3 187.4L424.5 184L425.7 181.4L426.7 179.6L427.5 178.6L427.9 178.4L428.1 179L427.9 180.3L427.3 182.3L426.4 184.9L425.2 187.9L423.7 191.1L421.9 194.6L420 198L422 194.7L424 191.5L426 188.7L427.9 186.3L429.6 184.3L431 182.9L432.1 181.9L432.9 181.5L433.3 181.6L433.3 182.1L433 183.1L432.2 184.4L431.1 186.1L429.7 188L427.9 190.1L426 192.2L423.8 194.5L421.4 196.7L421 197.1L423.5 195.1L425.9 193.2L428.4 191.5L430.7 190L432.8 188.7L434.8 187.6L436.6 186.8L438.1 186.2L439.4 185.9L440.5 185.7L441.3 185.7L441.8 185.9L442.1 186.2L442.2 186.7L442 187.3L441.6 187.9L441.1 188.6L440.3 189.4L439.5 190.1L438.5 190.9L437.4 191.7L436.2 192.4L435 193.1L433.7 193.8L432.5 194.4L431.2 195L429.9 195.5L428.7 196L427.5 196.4L426.4 196.8L425.4 197.1L424.4 197.3L423.5 197.5L422.7 197.7L422 197.8L421.4 197.9L420.9 197.9L420.5 198L420.2 198L420.1 198L420 198Z"/>
+<g class="ant"><circle cx="374.5" cy="207" r="3.2"/><circle cx="387.5" cy="207" r="3.2"/><circle cx="400.5" cy="207" r="3.2"/><circle cx="413.5" cy="207" r="3.2"/><circle cx="426.5" cy="207" r="3.2"/><circle cx="439.5" cy="207" r="3.2"/><circle cx="452.5" cy="207" r="3.2"/><circle cx="465.5" cy="207" r="3.2"/></g>
+<circle class="ue" cx="329" cy="40.4" r="5"/>
+<circle class="ping" cx="329" cy="40.4" r="5"/>
+</svg>
