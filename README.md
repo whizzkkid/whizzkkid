@@ -4,6 +4,7 @@
 
 <details>
 <summary>Steer the beam right here</summary>
+<p><sub>Pick an angle. Free steering, array size and element spacing are in the <a href="https://whizzkkid.github.io/whizzkkid/">playground</a>.</sub></p>
 
 <details name="steer"><summary>−60°</summary><a href="https://whizzkkid.github.io/whizzkkid/"><img src="assets/steer/m60.svg" width="100%" alt="Beam steered to −60°. Half-power beamwidth 28.8°."></a></details>
 <details name="steer"><summary>−30°</summary><a href="https://whizzkkid.github.io/whizzkkid/"><img src="assets/steer/m30.svg" width="100%" alt="Beam steered to −30°. Half-power beamwidth 14.8°."></a></details>
@@ -11,7 +12,6 @@
 <details name="steer"><summary>+30°</summary><a href="https://whizzkkid.github.io/whizzkkid/"><img src="assets/steer/p30.svg" width="100%" alt="Beam steered to +30°. Half-power beamwidth 14.8°."></a></details>
 <details name="steer"><summary>+60°</summary><a href="https://whizzkkid.github.io/whizzkkid/"><img src="assets/steer/p60.svg" width="100%" alt="Beam steered to +60°. Half-power beamwidth 28.8°."></a></details>
 
-<sub>Free steering, array size and element spacing are in the <a href="https://whizzkkid.github.io/whizzkkid/">playground</a>.</sub>
 </details>
 
 ### Donghwan Shin
