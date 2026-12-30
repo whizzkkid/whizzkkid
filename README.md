@@ -1,3 +1,5 @@
+<p align="right"><b>English</b> · <a href="https://github.com/whizzkkid/whizzkkid/blob/main/README.ko.md">한국어</a></p>
+
 <a href="https://whizzkkid.github.io/whizzkkid/">
   <img src="assets/beam.svg" width="100%" alt="An 8-element antenna array sweeps its beams, then locks onto a user. Click to steer the beam yourself.">
 </a>
