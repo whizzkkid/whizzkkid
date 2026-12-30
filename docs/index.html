@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steer the beam</title>
+<meta name="description" content="An interactive phased-array playground: drag to steer the beam of a uniform linear array.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0;
+    --grid: rgba(139, 148, 158, .38); --beam: #0969da; --beam-fill: rgba(9, 105, 218, .14);
+    --accent: #bc4c00; --ghost: rgba(9, 105, 218, .35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --line: #30363d;
+      --grid: rgba(139, 148, 158, .3); --beam: #2f81f7; --beam-fill: rgba(47, 129, 247, .18);
+      --accent: #f0883e; --ghost: rgba(47, 129, 247, .4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 800px; margin: 0 auto; padding: 44px 20px 56px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.01em; }
+  p.lead { margin: 0 0 22px; color: var(--muted); max-width: 60ch; }
+  canvas { display: block; width: 100%; touch-action: pan-y; cursor: grab; border-radius: 8px; }
+  canvas.dragging { cursor: grabbing; }
+  canvas:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--beam); outline-offset: 3px; }
+  .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 26px; margin-top: 22px; }
+  .controls label { display: block; font-size: 14px; }
+  .controls .row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .controls output { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
+  input[type=range] { width: 100%; margin: 0; accent-color: var(--beam); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 8px; margin: 22px 0 0; padding: 0; }
+  .stats div { padding: 12px 14px; }
+  .stats div + div { border-left: 1px solid var(--line); }
+  .stats dt { font-size: 12.5px; color: var(--muted); margin-bottom: 2px; }
+  .stats dd { margin: 0; font: 600 17px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .stats dd.warn { color: var(--accent); }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 13px; padding: 4px 12px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed=true] { background: var(--beam); color: #fff; }
+  .formula { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
+  .note { color: var(--muted); font-size: 14px; margin: 26px 0 0; max-width: 68ch; }
+  footer { margin-top: 30px; font-size: 14px; }
+  a { color: var(--beam); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  @media (max-width: 620px) {
+    main { padding-top: 28px; }
+    .controls { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats div:nth-child(3) { border-left: 0; }
+    .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Steer the beam</h1>
+  <p class="lead">A uniform linear array forms a beam by phasing its antennas. Drag on the plot to point it, then change the number of antennas and their spacing to see what happens.</p>
+
+  <canvas id="plot" tabindex="0" role="img" aria-label="Polar plot of the array's beam pattern. Use the steering slider or the arrow keys to move the beam."></canvas>
+
+  <div class="bar">
+    <span class="formula">|AF(θ)| = |sin(N·ψ/2) / (N·sin(ψ/2))|, &nbsp;ψ = 2π·(d/λ)·(sin θ − sin θ₀)</span>
+    <span class="seg" role="group" aria-label="Radial scale">
+      <button type="button" id="lin" aria-pressed="true">Linear</button>
+      <button type="button" id="db" aria-pressed="false">dB</button>
+    </span>
+  </div>
+
+  <div class="controls">
+    <label><span class="row"><span>Steering angle θ₀</span><output id="oTheta"></output></span>
+      <input id="theta" type="range" min="-90" max="90" step="0.5" value="22"></label>
+    <label><span class="row"><span>Antennas N</span><output id="oN"></output></span>
+      <input id="n" type="range" min="2" max="64" step="1" value="8"></label>
+    <label><span class="row"><span>Spacing d/λ</span><output id="oD"></output></span>
+      <input id="d" type="range" min="0.25" max="2" step="0.05" value="0.5"></label>
+  </div>
+
+  <dl class="stats">
+    <div><dt>Steering angle</dt><dd id="sTheta"></dd></div>
+    <div><dt>Half-power beamwidth</dt><dd id="sBw"></dd></div>
+    <div><dt>Array gain (10·log₁₀ N)</dt><dd id="sGain"></dd></div>
+    <div><dt>Grating lobes</dt><dd id="sGl"></dd></div>
+  </dl>
+
+  <p class="note">More antennas make the beam narrower and the gain higher. Spacing wider than half a wavelength lets extra full-strength beams, called grating lobes, appear in other directions. Steering away from broadside widens the beam.</p>
+
+  <footer><a href="https://github.com/whizzkkid">← whizzkkid on GitHub</a></footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('plot');
+  const ctx = canvas.getContext('2d');
+  const state = { n: 8, d: 0.5, theta: 22, db: false };
+  const DB_FLOOR = 40;
+  const rad = (deg) => deg * Math.PI / 180;
+  const deg = (r) => r * 180 / Math.PI;
+
+  // Normalised array-factor magnitude at u = sin(theta) for a beam steered to u0.
+  function af(u, u0, n, d) {
+    const x = Math.PI * d * (u - u0);
+    const den = n * Math.sin(x);
+    return Math.abs(den) < 1e-9 ? 1 : Math.abs(Math.sin(n * x) / den);
+  }
+
+  // Half-power beamwidth in degrees, or null when the -3 dB point falls outside ±90°.
+  function beamwidth(u0, n, d) {
+    let lo = 0, hi = 1 / (n * d);           // main lobe: peak at 0, first null at 1/(N d)
+    for (let i = 0; i < 50; i++) {
+      const mid = (lo + hi) / 2;
+      if (af(u0 + mid, u0, n, d) > Math.SQRT1_2) lo = mid; else hi = mid;
+    }
+    const a = u0 - lo, b = u0 + lo;
+    if (a < -1 || b > 1) return null;
+    return deg(Math.asin(b) - Math.asin(a));
+  }
+
+  // Angles (degrees) of grating lobes inside the visible region.
+  function gratingLobes(u0, d) {
+    const out = [];
+    for (let m = -4; m <= 4; m++) {
+      if (m === 0) continue;
+      const u = u0 + m / d;
+      if (Math.abs(u) <= 1) out.push(deg(Math.asin(u)));
+    }
+    return out;
+  }
+
+  let geo = { cx: 0, cy: 0, R: 1 };
+
+  function draw() {
+    const css = getComputedStyle(document.documentElement);
+    const c = (name) => css.getPropertyValue(name).trim();
+    const w = canvas.clientWidth;
+    const R = Math.max(60, Math.min(w / 2 - 44, 380));
+    const h = Math.round(R + 62);
+    const dpr = window.devicePixelRatio || 1;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.height = h + 'px';
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2, cy = h - 34;
+    geo = { cx, cy, R };
+    const pt = (thetaDeg, r) => [cx + r * Math.sin(rad(thetaDeg)), cy - r * Math.cos(rad(thetaDeg))];
+    const radius = (g) => state.db ? Math.max(0, 1 + 20 * Math.log10(Math.max(g, 1e-6)) / DB_FLOOR) : g;
+
+    // Grid
+    ctx.lineWidth = 1; ctx.strokeStyle = c('--grid'); ctx.fillStyle = c('--muted');
+    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    [0.25, 0.5, 0.75, 1].forEach((s) => { ctx.beginPath(); ctx.arc(cx, cy, R * s, Math.PI, 2 * Math.PI); ctx.stroke(); });
+    ctx.textAlign = 'center';
+    for (let a = -90; a <= 90; a += 30) {
+      const [x, y] = pt(a, R);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+      const [lx, ly] = pt(a, R + 15);
+      ctx.fillText((a > 0 ? '+' : a < 0 ? '−' : '') + Math.abs(a) + '°', lx, ly + 4);
+    }
+
+    // Pattern
+    const u0 = Math.sin(rad(state.theta));
+    ctx.beginPath();
+    for (let a = -90; a <= 90.0001; a += 0.2) {
+      const [x, y] = pt(a, R * radius(af(Math.sin(rad(a)), u0, state.n, state.d)));
+      if (a === -90) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = c('--beam-fill'); ctx.fill();
+    ctx.strokeStyle = c('--beam'); ctx.lineWidth = 1.8; ctx.lineJoin = 'round'; ctx.stroke();
+
+    // Steering direction and drag handle
+    const [hx, hy] = pt(state.theta, R);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = c('--accent'); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(hx, hy); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = c('--accent'); ctx.beginPath(); ctx.arc(hx, hy, 6, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = c('--bg'); ctx.lineWidth = 2; ctx.stroke();
+
+    // Ring labels, drawn last so the pattern never hides them
+    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    ctx.textAlign = 'left'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = c('--bg'); ctx.fillStyle = c('--muted');
+    const ringLabels = state.db ? [[0.25, '−30 dB'], [0.5, '−20 dB'], [0.75, '−10 dB']] : [[0.5, '0.5']];
+    ringLabels.forEach(([s, t]) => { const x = cx + 5, y = cy - R * s - 4; ctx.strokeText(t, x, y); ctx.fillText(t, x, y); });
+
+    // Antenna elements (spacing follows d, capped to the plot width)
+    const span = Math.min((state.n - 1) * state.d * 26, 2 * R * 0.9);
+    const step = state.n > 1 ? span / (state.n - 1) : 0;
+    const r = Math.max(1.4, Math.min(3.2, step * 0.38));
+    ctx.fillStyle = c('--muted');
+    for (let i = 0; i < state.n; i++) {
+      ctx.beginPath(); ctx.arc(cx - span / 2 + i * step, cy + 12, r, 0, 2 * Math.PI); ctx.fill();
+    }
+
+    // Readouts
+    const fmt = (v, digits = 1) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(digits);
+    $('oTheta').textContent = fmt(state.theta) + '°';
+    $('oN').textContent = state.n;
+    $('oD').textContent = state.d.toFixed(2);
+    $('sTheta').textContent = fmt(state.theta) + '°';
+    const bw = beamwidth(u0, state.n, state.d);
+    $('sBw').textContent = bw === null ? 'cut at ±90°' : bw.toFixed(1) + '°';
+    $('sGain').textContent = (10 * Math.log10(state.n)).toFixed(1) + ' dB';
+    const gl = gratingLobes(u0, state.d);
+    $('sGl').textContent = gl.length ? gl.map((a) => fmt(a, 0) + '°').join(', ') : 'none';
+    $('sGl').classList.toggle('warn', gl.length > 0);
+  }
+
+  function setTheta(v) {
+    state.theta = Math.max(-90, Math.min(90, Math.round(v * 2) / 2));
+    $('theta').value = state.theta;
+    draw();
+  }
+
+  function steerTo(ev) {
+    const box = canvas.getBoundingClientRect();
+    const x = ev.clientX - box.left - geo.cx;
+    const y = geo.cy - (ev.clientY - box.top);
+    setTheta(deg(Math.atan2(x, Math.max(y, 0))));
+  }
+
+  let dragging = false;
+  canvas.addEventListener('pointerdown', (ev) => {
+    dragging = true; canvas.classList.add('dragging');
+    canvas.setPointerCapture(ev.pointerId); steerTo(ev);
+  });
+  canvas.addEventListener('pointermove', (ev) => { if (dragging) steerTo(ev); });
+  const stop = () => { dragging = false; canvas.classList.remove('dragging'); };
+  canvas.addEventListener('pointerup', stop);
+  canvas.addEventListener('pointercancel', stop);
+  canvas.addEventListener('keydown', (ev) => {
+    const step = ev.shiftKey ? 5 : 1;
+    if (ev.key === 'ArrowLeft') { setTheta(state.theta - step); ev.preventDefault(); }
+    if (ev.key === 'ArrowRight') { setTheta(state.theta + step); ev.preventDefault(); }
+  });
+
+  $('theta').addEventListener('input', (ev) => setTheta(parseFloat(ev.target.value)));
+  $('n').addEventListener('input', (ev) => { state.n = parseInt(ev.target.value, 10); draw(); });
+  $('d').addEventListener('input', (ev) => { state.d = parseFloat(ev.target.value); draw(); });
+  const setScale = (db) => {
+    state.db = db;
+    $('db').setAttribute('aria-pressed', String(db));
+    $('lin').setAttribute('aria-pressed', String(!db));
+    draw();
+  };
+  $('lin').addEventListener('click', () => setScale(false));
+  $('db').addEventListener('click', () => setScale(true));
+
+  window.addEventListener('resize', draw);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  draw();
+})();
+</script>
+</body>
+</html>
