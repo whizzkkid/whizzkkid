@@ -19,7 +19,7 @@
 
 #### 📂 저장소
 
-- 개인 프로젝트: [whizzkkid](https://github.com/whizzkkid/whizzkkid)
+- 개인 프로젝트: [icloud-cleaner](https://github.com/whizzkkid/icloud-cleaner) · [iphone-gallery-cleaner](https://github.com/whizzkkid/iphone-gallery-cleaner)
 - 포크: [harness](https://github.com/whizzkkid/harness) · [andrej-karpathy-skills](https://github.com/whizzkkid/andrej-karpathy-skills) · [Qiskit-Dev-Cert-lectures](https://github.com/whizzkkid/Qiskit-Dev-Cert-lectures)
 
 🌐 [웹사이트](https://sites.google.com/view/donghwanshin/home) · 🎓 [Google Scholar](https://scholar.google.com/citations?user=bNvMCnEAAAAJ&hl=en) · 💼 [LinkedIn](https://www.linkedin.com/in/shindonghwan/)
