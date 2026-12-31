@@ -19,7 +19,7 @@ I develop algorithms for wireless communication systems using optimization and m
 
 #### 📂 Repositories
 
-- Individual project: [whizzkkid](https://github.com/whizzkkid/whizzkkid)
+- Individual projects: [icloud-cleaner](https://github.com/whizzkkid/icloud-cleaner) · [iphone-gallery-cleaner](https://github.com/whizzkkid/iphone-gallery-cleaner)
 - Forked: [harness](https://github.com/whizzkkid/harness) · [andrej-karpathy-skills](https://github.com/whizzkkid/andrej-karpathy-skills) · [Qiskit-Dev-Cert-lectures](https://github.com/whizzkkid/Qiskit-Dev-Cert-lectures)
 
 🌐 [Website](https://sites.google.com/view/donghwanshin/home) · 🎓 [Google Scholar](https://scholar.google.com/citations?user=bNvMCnEAAAAJ&hl=en) · 💼 [LinkedIn](https://www.linkedin.com/in/shindonghwan/)
